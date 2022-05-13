@@ -17,10 +17,12 @@
 - Side Effect를 막기 위해 Setup과 TearDown을 활용하고, 테스트에 필요한 객체는 implicit unwrapped optional로 선언한다.
 - Application Launch 시 AppDelegate를 바꿔치기한다.
 
-
+[🔗 iOS 단위 테스트](https://bumgeunsong.notion.site/iOS-Unit-testing-by-Example-d2b5fb9bdd014fc9b131e15a1f4e12b0)
 
 **의사결정의 근거**
+
 - 
+
 
 **배운 점**
 
