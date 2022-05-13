@@ -33,16 +33,79 @@
 ### 1-2. 네트워크 통신 테스트 (@Kai)
 
 **의사결정**
-
-- 
+- 네트워크 통신 Layer 를 Testable 하게 구현한다. 
+- Dummy response 를 작성하여 네트워크 응답에따라 구현될 로직을 테스트한다.    
 
 **의사결정의 근거**
-
-- 
+- 네트워크 통신 Layer 를 Testable 하게 만듦으로써 다른 객체와의 의존성을 낮출수있다.
+- Test 코드를 작성함으로 프로젝트를 일부러 실행하여 해당 네트워크 로직이 예상한대로 실행되는지 확인하는 상황을 피할수 있다.  
 
 **배운 점**
+- 테스트 에 관해 공부하면서 테스트는 총 3가지 계층 구조로 이루어져 있다는것을 알았다. 
+### 1. Unit Test 
+- 하나의 객체가 가지고 있는 함수를 테스트 한다
+- 각 unit test 는 input 에 의한 결과가 예상한 값이 맞는지 체크한다. 
+- 자주 실행되고, 테스트 시간은 대게 `miliseconds` 단위로 걸린다.
 
-- 
+### 2. Integration Test 
+- 서로 다른 시스템들의 상호작용이 잘 이루어 지는지 테스트한다. 
+- 앱이 외부 API 와 통신이 잘이루어 지는지 테스트하는것도 Integration Test 에 포함한다. 
+
+### 3. UITest 
+- 앱과 사용자의 상호작용이 잘이루어 지고 있는지 테스트 한다. 
+
+-----
+- 내가 지금까지 네트워크 테스트는 서버에 API 요청한뒤 예상한 값이 응답해오는지 체크하는 테스트를 진행했었다. 
+- 네트워크 로직을 Unit Test 하게 하려면 어떻게 해야할지 고민해보고 아래와 같이 구현하였다. 
+  
+- 프로젝트 에서 네트워크 Layer 안에 있는 객체들을 아래와 같이 부르기로 하였다.
+  - 서버와 직접 통신하는 로직을 가지고 클래스 = Service
+  - 통신 응답을 받아 요구사항에 맞게 로직을 처리해주는 클래스 = Manager
+
+  - Manager 안에 `authenticationEngine` 이라는 프로퍼티를 선언하고, 이는 `AuthenticationService` 타입으로 선언해준다.
+```swift
+class AuthenticationManager {
+    // AuthenticatableEngine 을 만들면서 Testable 한 AuthenticationManager 을 구현할수 있게됨.
+    private let authenticationEngine: AuthenticationService
+
+    network Methods..
+}
+```
+  - `AuthenticationService` 은 프로토콜로, 실제 API 호출 함수들을 가지고 있다. 
+
+```swift
+protocol AuthenticationService {
+    func registerUser(info: AuthenticationInfo, completion : @escaping  (Result<AuthDataResult, AuthErrorCode>) -> Void)
+    func login(info: AuthenticationInfo, completion : @escaping  (Result<AuthDataResult, AuthErrorCode>) -> Void)
+    func resignUser(completion : @escaping  (Result<Bool, AuthErrorCode>) -> Void)
+}
+```
+
+  - `AuthenticationServiceMock` 에 원하는 서버에서 올 응답을 미리 각 메소드에 구현해놓는다. 
+
+```swift
+//AuthenticationServiceMock
+private class AuthenticationServiceMock: AuthenticationService {
+
+    func registerUser(info: AuthenticationInfo, completion: @escaping (Result<AuthDataResult, AuthErrorCode>) -> Void) {
+        let errorCode: AuthErrorCode = AuthErrorCode(.emailAlreadyInUse)
+        completion(.failure(errorCode))
+    }
+
+    func login(info: AuthenticationInfo, completion: @escaping (Result<AuthDataResult, AuthErrorCode>) -> Void) {
+        let errorCode: AuthErrorCode = AuthErrorCode(.wrongPassword)
+        completion(.failure(errorCode))
+    }
+
+    func resignUser(completion: @escaping (Result<Bool, AuthErrorCode>) -> Void) {
+        let errorCode: AuthErrorCode = AuthErrorCode(.nullUser)
+        completion(.failure(errorCode))
+    }
+
+}
+```
+이렇게 해주면 `Manager` 은 `AuthenticationServiceMock` 을 자신의 `authenticationEngine` 프로퍼티 에 이니셜라이져를 통해 주입시켜줄수 있게되고, Unit test 에서 가짜 API 호출 응답을 `completion` 클로저에 넘겨줄수 있게된다. 
+따라서 `Manager` 에 구현되어 있는 로직을 서버와의 통신 없이 테스트를 할수 있게된다. 
 
 
 ### 1-3. 뷰 관련 메서드 테스트 (@Rosa)
@@ -145,18 +208,38 @@
 ## 3. Firebase 벡엔드 사용하기
 
 ### 3-1. FireAuth, FireStore, Firebase real-time 개념 & 역할 & 선택 이유
+## FireBase
+- 백엔드가 없는상태에서 간편하게 서버를 구현할 수 있게해주는 서비스이다.
+- 로그인, 데이터 베이스를 담당해주는 서비스와 API 가 따로 나누어 져있고, 사용자 로그인은 Authentication, 데이터베이스는 realtimeDatabase 과 Cloud Firebase DataStore 등이 있다.
+
+## Cloud FireStore VS Realtime DataBase
+
+→ RealtimeDatabase 의 데이터 구조는 거대한 JSON 안에 tree 형식으로 데이터가 기준없이 저장 되어 있다.
+
+→ FireStore 는 Collection, document 형식으로 구조가 되어 있다.
+
+- 이 구조의 차이에서 부터 두가지 DB 의 효율성의 차이가 난다.
+
+### FireStore (Collection, document)
+
+- 주어진 쿼리를 빠르게 처리하기위해 indexing 이라는 것을 사용하는데 Database 는 indexing 을 수동적으로 처리해야함.
+- 수동적으로 indexing 을 지정해 주어야할시 indexing 이 처리될 field 를 따로 지정해주어야하고 여러개의 field 를 거처 쿼리가 처리되어야한다면 데이터를 `denormailzing` 하는 과정에 많은 과정을 거쳐야한다.
+- FireStore 는 쿼리를 날릴시 자동으로 indexing 을 처리해주기 때문에, 쿼리 자체가 단순해지고, 사용하기가 쉬워짐. (Add composite index 로 어떤 collection 의 field 에 indexing 을 처리해줄지 지정할수있음)
+
+<img width="896" alt="image" src="[https://user-images.githubusercontent.com/36659877/168233158-6000ca45-454b-462a-bfff-4f9d3f7b22da.png](https://user-images.githubusercontent.com/36659877/168233158-6000ca45-454b-462a-bfff-4f9d3f7b22da.png)">
+
+[🔗 참조](https://firebase.blog/posts/2017/10/cloud-firestore-for-rtdb-developers)
+
 
 **의사결정**
 
-- 
+- 로그인 API 로 Firebase Authentication 을 채택 
+- Database 로 Firebase firestore 을 채택
 
 **의사결정의 근거**
-
-- 
+- Firebase firestore 의 데이터구조는 한눈에 알아보기 쉽고, realDatBase 보다 쉽게 데이터를 가져올수있다. 
 
 **배운 점**
-
-- 
 
 
 ### 3-2. Firestore DB 구조 설계하기
