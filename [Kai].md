@@ -25,32 +25,32 @@
 
 ## Testable 한 Network 만들기 
 ### Integrated test(통합 테스트) 
-- 지금까지 Network 테스트는 서버와 비동기 통신을 하고 응답이 내가 예상 한 값이 맞는지 확인하는 것으로 구현 했음. 
+- 지금까지 Network 테스트는 서버와 비동기 통신을 하고 서버로 부터온 응답이 내가 예상 한 값이 맞는지 확인.
 
 ### 네트워크 유닛 테스트 
-- 서버와 직접 통신하는 로직을 가지고 클래스 = Service
+- 서버와 직접 통신하는 로직을 가지고 클래스 = Service 
 - 통신 응답을 받아 사용자 의 요구에 맞게 로직을 처리해주는 클래스를 = Manager
 
-- 구현 방법 
-- 서비스 클래스를 프로토콜을 이용해서 Mock Network 구현
-- Mock Network 은 서버의 응답을 미리 구현 함. 
-
+### 구현 방법 
+- Service 클래스는 프로토콜을 을 채택하여 Mock NetworkService 를 구현 할수 있게 함. 
+- Mock NetworkService 에 서버에서 올수있는 응답을 미리 구현해 놓고 서버의 호출, 응답 없이 Manager 의 클라이언트 단위의 로직을 테스트 할수 있게함. 
 
 ```swift
+//MARK: Manager
 class AuthenticationManager {
-
     // AuthenticatableEngine 을 만들면서 Testable 한 AuthenticationManager 을 구현할수 있게됨.
     private let authenticationEngine: AuthenticationEngine
 
     network Methods..
 }
-
+//MARK: Service
 protocol AuthenticationEngine {
     func registerUser(info: AuthenticationInfo, completion : @escaping  (Result<AuthDataResult, AuthErrorCode>) -> Void)
     func login(info: AuthenticationInfo, completion : @escaping  (Result<AuthDataResult, AuthErrorCode>) -> Void)
     func resignUser(completion : @escaping  (Result<Bool, AuthErrorCode>) -> Void)
 }
 
+//Mock NetworkService
 private class AuthenticationFailureEngineMock: AuthenticationEngine {
 
     func registerUser(info: AuthenticationInfo, completion: @escaping (Result<AuthDataResult, AuthErrorCode>) -> Void) {
