@@ -18,10 +18,7 @@
 - 수동적으로 indexing 을 지정해 주어야할시 indexing 이 처리될 field 를 따로 지정해주어야하고 여러개의 field 를 거처 쿼리가 처리되어야한다면 데이터를 `denormailzing` 하는 과정에 많은 과정을 거쳐야한다.
 - FireStore 는 쿼리를 날릴시 자동으로 indexing 을 처리해주기 때문에, 쿼리 자체가 단순해지고, 사용하기가 쉬워짐. (Add composite index 로 어떤 collection 의 field 에 indexing 을 처리해줄지 지정할수있음)
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/54c1cfa8-ad87-41ea-b25b-4738623a9f47/Untitled.png)
-
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/29d7731e-f658-4230-97fd-a9f451e2c2cd/Untitled.png)
-
+<img width="896" alt="image" src="https://user-images.githubusercontent.com/36659877/168233158-6000ca45-454b-462a-bfff-4f9d3f7b22da.png">
 - 그외로 동시접속 사용자수, 가격 면에서 기존 database 에 비해 최적화 되어있음. 
 
 
