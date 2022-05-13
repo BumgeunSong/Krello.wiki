@@ -1,8 +1,9 @@
 ## FireBase 
-- 백엔드가 없는상태에서 간편하게 서버를 구현할수있게하는 서비스이다.
-- 로그인, 데이터 베이스를 담당해주는 서비스가 따로 나누어 져있고, 사용자 로그인은 Authentication, 데이터베이스는 realtimeDatabase vs Cloud Firebase DataStore 가 있다.
+- 백엔드가 없는상태에서 간편하게 서버를 구현할 수 있게해주는 서비스이다.
+- 로그인, 데이터 베이스를 담당해주는 서비스와 API 가 따로 나누어 져있고, 사용자 로그인은 Authentication, 데이터베이스는 realtimeDatabase 과 Cloud Firebase  DataStore 등이 있다.
 
 ## Cloud FireStore VS Realtime DataBase
+
 
 [참조](https://firebase.blog/posts/2017/10/cloud-firestore-for-rtdb-developers)
 
