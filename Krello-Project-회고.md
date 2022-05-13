@@ -7,12 +7,19 @@
 ### 1-1. 단위 테스트의 기초 (@Eddy)
 
 **의사결정**
-- 단위 테스트에 시간 투자해서 작성하기 (단위 테스트를 하는 이유)
-- Assert 사용하기, XCTFail() 가급적 사용하지 않기
-- 테스트 객체, 메서드 이름 정하는 규칙
+- 모든 객체의 퍼블릭 인터페이스에 대해서 테스트를 작성한다.
+- 테스트 커버리지를 확인하고, 빈 곳에 대한 테스트를 작성한다.
+- Github Actions로 테스트를 자동화한다.
+- XCTestCase 객체는 테스트하는 객체마다 하나씩 작성한다. ( `~~Tests` )
+- 테스트 메서드 이름은 `test_테스트 오퍼레이션(메서드)_테스트할 상황_기대하는 결과`
+- 조건문 + XCTFail 대신 적절한 Assert 문을 사용한다.
+- Given, When, Then 구조로 테스트를 구조화한다.
+- Side Effect를 막기 위해 Setup과 TearDown을 활용하고, 테스트에 필요한 객체는 implicit unwrapped optional로 선언한다.
+- Application Launch 시 AppDelegate를 바꿔치기한다.
+
+
 
 **의사결정의 근거**
-
 - 
 
 **배운 점**
