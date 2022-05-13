@@ -56,13 +56,17 @@
 ### 1-1. View와 ViewController의 결합도 낮추기 (@Rosa)
 
 **의사결정**
+
 - 
 
 **의사결정의 근거**
+
 - 
 
 **배운 점**
+
 - 
+
 
 
 ### 1-2. SwiftUI Preview (@Eddy)
