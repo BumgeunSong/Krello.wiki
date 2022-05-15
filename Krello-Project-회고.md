@@ -123,23 +123,10 @@ private class AuthenticationServiceMock: AuthenticationService {
 - 
 
 
-## 2. 코드로 뷰 구현하기
+## 2. 뷰 구현과 테스트
+@Eddy
 
-### 1-1. View와 ViewController의 결합도 낮추기 (@Rosa)
-
-**의사결정**
-
-- 
-
-**의사결정의 근거**
-
-- 
-
-**배운 점**
-
-- 
-
-### 1-2. View를 코드로 작성하기
+### 1-1. View를 코드로 작성하기
 
 **의사결정**
 - 이번 프로젝트에서는 View를 코드로 작성하기로 했다.
@@ -162,9 +149,7 @@ private class AuthenticationServiceMock: AuthenticationService {
   - 확실히 도움이 되지만, 프리뷰 렌더링을 하는데 이유를 알 수 없는 자잘한 에러를 많이 일으켰다.
 
 
-
-
-### 1-3. Compositional Layout 사용하기 (@Kai)
+### 1-2. Compositional Layout 사용하기 (@Kai)
 
 **의사결정**
 - Board View 는 하나의 Collection View 로 이루어져있고 `todo`, `inProgress`, `done` Task 들을 보여주는 화면이다.
