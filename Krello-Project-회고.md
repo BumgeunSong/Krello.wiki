@@ -139,41 +139,32 @@ private class AuthenticationServiceMock: AuthenticationService {
 
 - 
 
-
-
-### 1-2. SwiftUI Preview (@Eddy)
+### 1-2. View를 코드로 작성하기
 
 **의사결정**
+- 이번 프로젝트에서는 View를 코드로 작성하기로 했다.
+- SwiftUI Preview를 도입해 Code 기반 뷰의 단점을 보완하기로 했다.
 
-- 
-
-**의사결정의 근거**
-
-- 
-
-**배운 점**
-
-- 
-
-
-### 1-3. Layout 헬퍼 함수 & 타입 구현 (@Eddy)
-- Layout Anchor를 enum으로 구현해서 layout code 줄이기
-- 왜 사용했는지
-
-**의사결정**
-
-- 
-
-**의사결정의 근거**
-
-- 
+**그 이유**
+- 코드로 만든 뷰는 의존성 주입이 Storyboard보다 조금 더 편리하다. 단위 테스트를 철저하게 하기로 결정했기 때문에, 중요한 부분이었다.
+- 코드로 만든 뷰는 코드를 리뷰하고 머지하기가 쉽다. PR을 통해 서로 코드 리뷰를 하기로 결정했기 때문에 이 부분도 장점이었다.
 
 **배운 점**
+- 코드로 만든 뷰는 분명한 단점들도 존재한다.
+  - Storyboard보다 직관적이지 않고, 익숙하지 않을 경우 시간이 더 오래 걸린다.
+  - 휴먼 에러도 많이 개입되는 경향이 있다. (autoResize 설정 등)
+- 생각보다 View Code를 이해하고 리뷰하는 것이 어렵다.
+  - Code-based View가 코드 리뷰에 더 좋을 것 같았는데, 막상 크게 느끼지 못했다. 
+  - 코드 자체를 가독성 있게 구성하려는 노력이 없으면 코드를 봐도 View Hierarchy를 이해하기 쉽지 않다.
+  - 별도의 헬퍼 함수를 만들거나, View 코드를 구조화하는 규칙을 만들거나, 외부 라이브러리를 통해서 중복을 줄이고 코드를 봐도 뷰가 이해될 수 있게 별도의 노력이 꼭 필요하다고 느꼈다.
+  - 관련해서 [이 글](https://pedroalvarez-29395.medium.com/view-code-em-ios-a-control-framework-to-eliminate-interface-builders-449fa1884958)을 봤는데 이 노하우를 따라서 리팩토링 시도해봐야겠다.
+- SwiftUI 프리뷰도 도움은 되지만 완벽하지 않다.
+  - 확실히 도움이 되지만, 프리뷰 렌더링을 하는데 이유를 알 수 없는 자잘한 에러를 많이 일으켰다.
 
-- 
 
 
-### 1-4. Compositional Layout 사용하기 (@Kai)
+
+### 1-3. Compositional Layout 사용하기 (@Kai)
 
 **의사결정**
 - Board View 는 하나의 Collection View 로 이루어져있고 `todo`, `inProgress`, `done` Task 들을 보여주는 화면이다.
@@ -214,22 +205,6 @@ private class AuthenticationServiceMock: AuthenticationService {
 
 
 
-
-
-
-### 1-5. Drag & Drop API 사용하기 (@Eddy)
-
-**의사결정**
-
-- 
-
-**의사결정의 근거**
-
-- 
-
-**배운 점**
-
-- 
 
 
 ## 3. Firebase 벡엔드 사용하기
