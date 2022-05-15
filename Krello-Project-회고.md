@@ -174,20 +174,47 @@ private class AuthenticationServiceMock: AuthenticationService {
 
 
 ### 1-4. Compositional Layout 사용하기 (@Kai)
-- 섹션, 그룹, 아이템 개념
-- 가로 스크롤 centered 구현 어떻게 했는지
 
 **의사결정**
-
-- 
+- Board View 는 하나의 Collection View 로 이루어져있고 `todo`, `inProgress`, `done` Task 들을 보여주는 화면이다.
+- Collection view 의 Cell 하나하나에 task 를 보여줄 `tableView` 가 들어가 있고, Collection View 의 layOut 을 통해 Cell, Header, Footer 를 설정해 주어야한다.
+- 이 요구사항을 충족해줄 `layout` 을 구현해야하는 과정중, `compositional layout` 을 사용해봤다.
 
 **의사결정의 근거**
-
-- 
+- `Compositional Layout` 에서  `group` 이라는 게 도입되었다. 기존 `Flowlayout`에서 section 과 item 의 어트리뷰트를 사용해서 레이아웃을 진행했던 반면, `compositional layout` 은 item 들을 하나의 그룹으로 묶어서 section 에 어떤 item 들이 담긴 group 들을 넣을지 사용자가 직접 지정할수 있게 되었다.
+- 따라서 사용자는 더욱 직관적으로 레이아웃을 구성할수 있게 되고, 하나의 collection 뷰에 여러 개의 scroll 이 들어가 있는형태나,  group 의 크기를 설정해서 하나의 섹션안에 크기가 각각 다른 item 들을 조금 더 쉽게 구현할수 있게 되었다.
+- 사실 BoardView 의 레이아웃은 하나의 horizontal scroll 과 각각 item 들의 크기만 미리 정해주면 되어서 `FlowLayout` 을 사용해서 충분히 구현 가능하다. 하지만 한번 `Compositional Layout` 을 사용해보고, 사용법을 한번 익히고 싶어서 `Compositional Layout` 을 사용해서 구현해보았다.
 
 **배운 점**
+- Compositional Layout 은 Item, Group, Section 으로 CollectionView 의 레이아웃 컴포넌트 들을 분류 시킨다. 
+<img width="450" alt="image" src="https://user-images.githubusercontent.com/36659877/168462434-1d0a0a60-2d71-4fe1-bc3f-590b65172d13.png">
 
-- 
+- 위 그림과 같이, item 들은 group 에 속하고, 여러개의 group 들이 하나의 section 을 구성하여 Collection View layout 을 만들수있게 된다. 
+- 뿐만아니라, 색션마다 다른 header 와 footer 의 크기를 지정해 줄수 있는 기능도 제공해준다.
+
+
+- Composition Layout 을 이용하여 Layout 을 만드는 간단한 방법. 
+```swift 
+   //NSCollectionLayoutSize 로 item 의 크기를 정해줄수 있다. 
+   //여기서 fractionalWidth 와 fractionalHeight 는 아이템이 들어갈 group 의 크기에 어떤 ratio 로 크기를 차지할지 를 의미. 
+   let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(1.0))
+
+   let item = NSCollectionLayoutItem(layoutSize: itemSize)
+   item.contentInsets = NSDirectionalEdgeInsets(top: 0.0, leading: 12.0, bottom: 0.0, trailing: 12.0)
+
+   let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(0.8), heightDimension: .fractionalHeight(0.9))
+
+   let group = NSCollectionLayoutGroup.vertical(layoutSize: groupSize, subitems: [item])
+
+   let section = NSCollectionLayoutSection(group: group)
+
+   let layout = UICollectionViewCompositionalLayout(section: section)
+
+```
+
+
+
+
 
 
 ### 1-5. Drag & Drop API 사용하기 (@Eddy)
