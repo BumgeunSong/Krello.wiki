@@ -9,7 +9,7 @@
 **의사결정**
 - Unit test를 이번 프로젝트의 우선 목표 중 하나로 잡았다.
   - Unit test 작성을 의무로 하고, Github action으로 테스트를 자동화했다.
-- Unit Test를 잘하기 위해서 여러 규칙을 팀원들과 합의했다.
+- Unit Test를 잘하기 위해서 [여러 규칙](https://github.com/BumgeunSong/Krello/wiki/Krello-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8B%A8%EC%9C%84-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B7%9C%EC%B9%99)을 팀원들과 합의했다.
 
 
 
