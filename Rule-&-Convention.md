@@ -1,5 +1,3 @@
-# Rule
-
 ## 📍 협업 룰
 
 - 개발흐름을 끊지 않도록 모든 전달사항은 문서로 작성하고 Slack 으로 알리기
@@ -21,7 +19,7 @@
 ## Convention
 ### Git branch & Git flow
 
-```swift
+```
 release(default)
   |
   └── dev  
